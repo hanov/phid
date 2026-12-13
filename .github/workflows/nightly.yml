@@ -8,8 +8,10 @@ on:
 jobs:
   nightly-test:
     name: Full test suite (nightly)
-    runs-on: ubuntu-latest
+    # Pinned: Python 3.9 has no setup-python build for Ubuntu 26.04 (ubuntu-latest).
+    runs-on: ubuntu-24.04
     strategy:
+      fail-fast: false
       matrix:
         python-version: ['3.9', '3.10', '3.11', '3.12']
 
